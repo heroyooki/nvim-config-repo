@@ -18,12 +18,27 @@ vim.opt.termguicolors = true
 vim.opt.updatetime = 250
 vim.opt.timeoutlen = 1000
 vim.opt.completeopt = "menu,menuone,noselect"
+vim.opt.clipboard = "unnamedplus"
 
+-- Keymaps
 -- Mouse Double-Click to Go to Definition
 vim.keymap.set('n', '<2-LeftMouse>', '<cmd>lua vim.lsp.buf.definition()<CR>', { silent = true })
 -- F12 to Go to Definition (works in both Normal and Insert modes)
 vim.keymap.set('n', '<F12>', '<cmd>lua vim.lsp.buf.definition()<CR>', { silent = true })
 vim.keymap.set('i', '<F12>', '<cmd>lua vim.lsp.buf.definition()<CR>', { silent = true })
+
+-- Ctrl+C to copy in visual mode
+vim.keymap.set('v', '<C-c>', '"+y')
+
+-- Ctrl+Z to undo
+vim.keymap.set('n', '<C-z>', 'u')
+vim.keymap.set('v', '<C-z>', '<Esc>u')
+vim.keymap.set('i', '<C-z>', '<C-o>u')
+
+-- Ctrl+Y to redo
+vim.keymap.set('n', '<C-y>', '<C-r>')
+vim.keymap.set('v', '<C-y>', '<Esc><C-r>')
+vim.keymap.set('i', '<C-y>', '<C-o><C-r>')
 
 -- Install lazy.nvim if not present
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
