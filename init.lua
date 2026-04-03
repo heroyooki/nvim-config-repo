@@ -30,6 +30,15 @@ vim.keymap.set('i', '<F12>', '<cmd>lua vim.lsp.buf.definition()<CR>', { silent =
 -- Ctrl+C to copy in visual mode
 vim.keymap.set('v', '<C-c>', '"+y')
 
+-- Ctrl+V to paste from system clipboard (normal, visual, insert, command modes)
+vim.keymap.set('n', '<C-v>', '"+p', { desc = 'Paste from clipboard' })
+vim.keymap.set('v', '<C-v>', '"+p', { desc = 'Paste from clipboard' })
+vim.keymap.set('i', '<C-v>', '<C-r>+', { desc = 'Paste from clipboard' })
+vim.keymap.set('c', '<C-v>', '<C-r>+', { desc = 'Paste from clipboard' })
+
+-- Backspace to delete selection in visual mode
+vim.keymap.set('v', '<BS>', '"_d', { desc = 'Delete selection' })
+
 -- Ctrl+Z to undo
 vim.keymap.set('n', '<C-z>', 'u')
 vim.keymap.set('v', '<C-z>', '<Esc>u')
@@ -220,7 +229,7 @@ require("lazy").setup({
           vim.cmd("LspRestart")
         end,
       })
-      vim.keymap.set("n", "<C-v>", function() require('swenv.api').pick_venv() end, { silent = true })
+      vim.keymap.set("n", "<leader>sv", function() require('swenv.api').pick_venv() end, { silent = true, desc = "Pick venv" })
     end,
   },
 
