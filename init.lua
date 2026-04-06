@@ -4,7 +4,7 @@ vim.g.maplocalleader = " "
 
 -- Basic settings
 vim.opt.number = true
-vim.opt.relativenumber = true
+vim.opt.relativenumber = false
 vim.opt.mouse = "a"
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
@@ -81,7 +81,15 @@ require("lazy").setup({
     dependencies = { "nvim-tree/nvim-web-devicons" },
     config = function()
       require('lualine').setup({
-        options = { theme = 'catppuccin' }
+        options = { theme = 'catppuccin' },
+        sections = {
+          lualine_c = {
+            {
+              'filename',
+              path = 2, -- 0: Just the filename, 1: Relative path, 2: Absolute path, 3: Absolute path, with tilde as the home directory
+            }
+          }
+        }
       })
     end,
   },
